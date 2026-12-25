@@ -1,0 +1,15 @@
+// Is the vacuum cleaner fair, and does it need a player?
+(function* (P) {
+  yield* P.wait(30); yield* P.tap('start'); yield* P.wait(20); const g = P.g, c = () => P.c, L = () => g.level; const out = [];
+  for (const [name, late, skill] of [['nobody', 0, 0], ['meows only', 0, 0], ['masher', 0, 1], ['slow', 26, 0.65], ['average', 16, 0.8], ['fair', 9, 0.92]]) {
+    g.restart(true); yield* P.wait(4); g.warp(3124, 196); let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); const b = L().boss; let n = 0, lost = 0, was = 9, dead = 0, wait = 0, act = 0, last = '', ok = 1, first = 0; const why = [];
+    while (!b.beaten && n++ < 60 * 190) { const x = c().x; if (g.bells < was) { lost += was - g.bells; why.push(b.st); } was = g.bells; if (b.live && !first) first = n; if (g.state === 'out') { dead = 1; break; } if (g.state !== 'play' || name === 'nobody') { yield {}; continue; } if (name === 'meows only') { yield n % 40 === 0 ? { meow: 1 } : {}; continue; } if (name === 'masher') { const d = b.hx - x; yield n % 9 === 0 ? { act: 1, [d > 0 ? 'right' : 'left']: 1 } : n % 70 === 4 ? { meow: 1 } : { [d > 0 ? 'right' : 'left']: Math.abs(d) > 24 ? 1 : 0 }; continue; }
+      if (b.st !== last) { last = b.st; wait = Math.floor(late * (0.5 + r())); ok = r() < skill; } for (const k of b.dust) if (k.ok === undefined) k.ok = r() < skill; if (wait-- > 0) { yield {}; continue; } act--; const T = b.t, d = b.hx - x;
+      if (L().pull && ok) { yield { down: 1 }; continue; } if (b.st === 'stare' && ok) { if (b.lit && T > 0.9 + late / 30) { yield { meow: 1 }; yield* P.wait(20); } else yield {}; continue; }
+      if (b.weak && ok) { const to = b.st === 'last' ? 3036 : x; if (Math.abs(x - to) > 4) yield { [to > x ? 'right' : 'left']: 1 }; else if (act < 0) { act = 26; if (b.st === 'last' && c().face > 0) yield { left: 1, ax: 0.3 }; yield { act: 1 }; } else yield {}; continue; }
+      if (b.st === 'lungeT' && ok) { yield T > 0.5 && Math.abs(x - b.tx) < 46 ? { [b.tx < 3110 ? 'right' : 'left']: 1 } : {}; continue; } if (b.st === 'backT') { yield x < 3130 ? { right: 1 } : {}; continue; } if (b.st === 'back' && ok && d < 0 && d > -58 && c().onGround) { yield { jump: 1, left: 1 }; for (let i = 0; i < 26; i++) yield { jump: 1, left: 1 }; continue; } if (b.st === 'sweepT') { yield x > 3090 ? { left: 1 } : {}; continue; } if (b.st === 'sweep' && ok && d > 0 && d < 58 && c().onGround) { yield { jump: 1, right: 1 }; for (let i = 0; i < 26; i++) yield { jump: 1, right: 1 }; continue; }
+      const q = b.dust.find((k) => k.ok && Math.abs(k.to - x) < 20 && k.t > late / 60); if (q) { yield { [q.to > x ? 'left' : 'right']: 1 }; continue; } if (Math.abs(x - 3110) > 20) yield { [x < 3110 ? 'right' : 'left']: 1 }; else yield {}; }
+    out.push(name + ': ' + (b.beaten ? 'won' : dead ? 'no more lives' : 'not in time') + ' after ' + ((n - first) / 60).toFixed(0) + ' s, lost ' + lost + ', hearts left ' + b.hp + ' [' + why.join(' ') + ']'); if (g.state === 'out') yield* P.wait(150);
+  }
+  P.log.length = 0; console.log(out.join('\n   ')); if (/(nobody|meows only): won/.test(out.join())) P.log.push('the vacuum beat itself');
+});

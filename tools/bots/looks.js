@@ -1,0 +1,7 @@
+// A look at the ending and the credits, straight away.
+(function* (P) {
+  const g = P.g; yield* P.wait(30); g.solo = 0; const some = P.arg === 'some'; for (let n = 1; n <= 5; n++) { const q = g.save.lv(n); q.boxes = some ? [0] : [0, 1, 2]; q.done = true; } for (const k of ['mouse', 'frog', 'jack', 'boss1', 'pigeon', 'flock', 'boss2', 'crab', 'octopus', 'seller', 'boss3', 'duck', 'trolley', 'boss4', 'dog', 'blower', 'boss5', 'mice']) g.used['m_' + k] = true;
+  g.wipe.go(() => g.ending()); yield* P.wait(90); const S = () => g.scr; yield P.shot('e1 door'); yield* P.hold({ right: 1 }, () => S().st === 'look', 400); yield* P.wait(70); yield P.shot('e2 look'); yield* P.hold({ right: 1 }, () => S().st === 'up', 700); yield P.shot('e3 bed'); yield* P.hold({}, () => S().st === 'turn', 300); yield* P.wait(40); yield P.shot('e4 turn'); yield* P.hold({}, () => S().st === 'sleep', 400); yield* P.wait(210); yield P.shot('e5 sleep'); yield* P.hold({}, () => S().titleT > 3, 700); yield P.shot('e6 title'); yield* P.hold({}, () => S().id === 'credits', 900);
+  yield* P.wait(130); yield P.shot('c0'); let k = 1, next = 200; for (let i = 0; i < 9000 && !(S().ends > 1.6); i++) { if (S().n >= 5 && S().x > next) { yield P.shot('c' + String(k++).padStart(2, '0')); next += 230; } yield { right: 1 }; } yield P.shot('c99');
+  yield* P.tap('start'); yield* P.hold({}, () => S() && S().id === 'title', 300); yield* P.wait(40); yield P.shot('z title');
+});

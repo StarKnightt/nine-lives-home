@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.pixel-check/
+check/
+refs/
+*.mp4
+*.wav
+CAT-GO.txt
+GO.txt
+music-check/**/*.mp3
+music-check/*.mp3
+.critic/

@@ -1,0 +1,5 @@
+// Somebody who does it wrong: no meow, only the cable; then starts the level again in the middle of the fight.
+(function* (P) {
+  yield* P.wait(30); yield* P.tap('start'); yield* P.wait(20); const g = P.g, c = () => P.c, b = () => g.level.boss; g.warp(3124, 196); let n = 0, act = 0, low = 0; while (n++ < 60 * 100 && !b().beaten) { if (g.state === 'out') { yield {}; continue; } g.bells = 9; act--; if (g.level.pull) yield { down: 1 }; else if (b().st === 'held' && act < 0) { act = 26; yield { act: 1 }; } else yield {}; if (b().hp <= 1) low++; }
+  P.log.length = 0; if (b().beaten) P.log.push('the machine died without its plug being pulled'); if (!low) P.log.push('never got it down to one heart'); g.pause(); yield* P.wait(20); g.restart(true); g.unpause && (g.scr = null); g.state = 'play'; yield* P.wait(60); if (c().x > 200) P.log.push('starting again left the cat at ' + c().x.toFixed(0)); console.log('one heart held for ' + (low / 60).toFixed(0) + ' s; again from x ' + c().x.toFixed(0));
+});
