@@ -21,5 +21,40 @@
 <body>
   <canvas id="game" width="320" height="180" tabindex="0" aria-label="Nine Lives Home, a small pixel-art world"></canvas>
   <script type="module" src="/src/main.js"></script>
+<!-- credits-line: who made it and where the code is. Only on the start screen and in the pause menu, never while playing or recording -->
+<style>
+#credits-line { position: fixed; z-index: 5; display: flex; white-space: nowrap; line-height: 0; background: #2b2149; color: #cfd4f0; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+#credits-line.on { opacity: 1; visibility: visible; transition: opacity .4s; }
+#credits-line a { color: inherit; cursor: pointer; pointer-events: auto; }
+#credits-line a:hover, #credits-line a:focus-visible { color: #ffe36b; outline: 0; }
+#credits-line svg { display: block; }
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get("hud") === "0" || q.has("record") || q.has("nostar") || q.has("clean") || q.has("level")) return;
+  // true while nobody plays: the title, the pause menu and the options. The page of the controls has no room for it, and H hides all text
+  function calm() {
+    var p = window.__pixel, s = p && p.scene, h = p && p.shell;
+    return !!s && h.ui && !h.manual && !h.pads.asks && !s.wipe.busy && (s.state === "title" || s.state === "paused") && !(s.scr && s.scr.id === "controls");
+  }
+  var el = document.createElement("div"), cv = document.getElementById("game"); el.id = "credits-line";
+  // the words are drawn with the game's own pixel letters (src/kit/font.js)
+  [["made by prasenx", "https://x.com/prasenx", '<svg viewBox="0 0 87 9" width="87" height="9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h1v1h-1zM5 1h1v1h-1zM8 1h3v1h-3zM13 1h4v1h-4zM19 1h5v1h-5zM29 1h4v1h-4zM35 1h1v1h-1zM39 1h1v1h-1zM45 1h4v1h-4zM51 1h4v1h-4zM58 1h3v1h-3zM64 1h4v1h-4zM69 1h5v1h-5zM75 1h1v1h-1zM79 1h1v1h-1zM81 1h1v1h-1zM85 1h1v1h-1zM1 2h2v1h-2zM4 2h2v1h-2zM7 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM29 2h1v1h-1zM33 2h1v1h-1zM35 2h1v1h-1zM39 2h1v1h-1zM45 2h1v1h-1zM49 2h1v1h-1zM51 2h1v1h-1zM55 2h1v1h-1zM57 2h1v1h-1zM61 2h1v1h-1zM63 2h1v1h-1zM69 2h1v1h-1zM75 2h2v1h-2zM79 2h1v1h-1zM81 2h1v1h-1zM85 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM29 3h1v1h-1zM33 3h1v1h-1zM36 3h1v1h-1zM38 3h1v1h-1zM45 3h1v1h-1zM49 3h1v1h-1zM51 3h1v1h-1zM55 3h1v1h-1zM57 3h1v1h-1zM61 3h1v1h-1zM63 3h1v1h-1zM69 3h1v1h-1zM75 3h1v1h-1zM77 3h1v1h-1zM79 3h1v1h-1zM82 3h1v1h-1zM84 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h5v1h-5zM13 4h1v1h-1zM17 4h1v1h-1zM19 4h4v1h-4zM29 4h4v1h-4zM37 4h1v1h-1zM45 4h4v1h-4zM51 4h4v1h-4zM57 4h5v1h-5zM64 4h3v1h-3zM69 4h4v1h-4zM75 4h1v1h-1zM77 4h1v1h-1zM79 4h1v1h-1zM83 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM29 5h1v1h-1zM33 5h1v1h-1zM37 5h1v1h-1zM45 5h1v1h-1zM51 5h1v1h-1zM53 5h1v1h-1zM57 5h1v1h-1zM61 5h1v1h-1zM67 5h1v1h-1zM69 5h1v1h-1zM75 5h1v1h-1zM78 5h2v1h-2zM82 5h1v1h-1zM84 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM29 6h1v1h-1zM33 6h1v1h-1zM37 6h1v1h-1zM45 6h1v1h-1zM51 6h1v1h-1zM54 6h1v1h-1zM57 6h1v1h-1zM61 6h1v1h-1zM67 6h1v1h-1zM69 6h1v1h-1zM75 6h1v1h-1zM79 6h1v1h-1zM81 6h1v1h-1zM85 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM13 7h4v1h-4zM19 7h5v1h-5zM29 7h4v1h-4zM37 7h1v1h-1zM45 7h1v1h-1zM51 7h1v1h-1zM55 7h1v1h-1zM57 7h1v1h-1zM61 7h1v1h-1zM63 7h4v1h-4zM69 7h5v1h-5zM75 7h1v1h-1zM79 7h1v1h-1zM81 7h1v1h-1zM85 7h1v1h-1z"/></svg>'],
+   ["code on github", "https://github.com/StarKnightt/nine-lives-home", '<svg viewBox="0 0 79 9" width="79" height="9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h3v1h-3zM8 1h3v1h-3zM13 1h4v1h-4zM19 1h5v1h-5zM30 1h3v1h-3zM35 1h1v1h-1zM39 1h1v1h-1zM46 1h3v1h-3zM51 1h3v1h-3zM55 1h5v1h-5zM61 1h1v1h-1zM65 1h1v1h-1zM67 1h1v1h-1zM71 1h1v1h-1zM73 1h4v1h-4zM1 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM29 2h1v1h-1zM33 2h1v1h-1zM35 2h2v1h-2zM39 2h1v1h-1zM45 2h1v1h-1zM49 2h1v1h-1zM52 2h1v1h-1zM57 2h1v1h-1zM61 2h1v1h-1zM65 2h1v1h-1zM67 2h1v1h-1zM71 2h1v1h-1zM73 2h1v1h-1zM77 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM29 3h1v1h-1zM33 3h1v1h-1zM35 3h1v1h-1zM37 3h1v1h-1zM39 3h1v1h-1zM45 3h1v1h-1zM52 3h1v1h-1zM57 3h1v1h-1zM61 3h1v1h-1zM65 3h1v1h-1zM67 3h1v1h-1zM71 3h1v1h-1zM73 3h1v1h-1zM77 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM19 4h4v1h-4zM29 4h1v1h-1zM33 4h1v1h-1zM35 4h1v1h-1zM37 4h1v1h-1zM39 4h1v1h-1zM45 4h1v1h-1zM47 4h3v1h-3zM52 4h1v1h-1zM57 4h1v1h-1zM61 4h5v1h-5zM67 4h1v1h-1zM71 4h1v1h-1zM73 4h4v1h-4zM1 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM29 5h1v1h-1zM33 5h1v1h-1zM35 5h1v1h-1zM38 5h2v1h-2zM45 5h1v1h-1zM49 5h1v1h-1zM52 5h1v1h-1zM57 5h1v1h-1zM61 5h1v1h-1zM65 5h1v1h-1zM67 5h1v1h-1zM71 5h1v1h-1zM73 5h1v1h-1zM77 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM29 6h1v1h-1zM33 6h1v1h-1zM35 6h1v1h-1zM39 6h1v1h-1zM45 6h1v1h-1zM49 6h1v1h-1zM52 6h1v1h-1zM57 6h1v1h-1zM61 6h1v1h-1zM65 6h1v1h-1zM67 6h1v1h-1zM71 6h1v1h-1zM73 6h1v1h-1zM77 6h1v1h-1zM2 7h3v1h-3zM8 7h3v1h-3zM13 7h4v1h-4zM19 7h5v1h-5zM30 7h3v1h-3zM35 7h1v1h-1zM39 7h1v1h-1zM46 7h3v1h-3zM51 7h3v1h-3zM57 7h1v1h-1zM61 7h1v1h-1zM65 7h1v1h-1zM68 7h3v1h-3zM73 7h4v1h-4z"/></svg>']].forEach(function (l) {
+    var a = document.createElement("a"); a.innerHTML = l[2]; a.setAttribute("aria-label", l[0]); a.href = l[1]; a.target = "_blank"; a.rel = "noopener"; a.onclick = function () { a.blur(); }; el.appendChild(a);
+  });
+  // a click or a key on the links stays with them, it never starts the game under them
+  ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "keydown", "keyup"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
+  document.body.appendChild(el);
+  setInterval(function () {
+    var on = calm(); el.classList.toggle("on", on); if (!on) return;
+    // on the game's own picture, left, just above the strip with the keys; half as big as the letters of the menu, on a plate like the panels
+    var r = cv.getBoundingClientRect(), s = r.width / 320, p = Math.max(1.5, Math.round(s / 2));
+    el.style.left = r.left + 5 * s + "px"; el.style.top = r.top + 162 * s - 13 * p + "px"; el.style.padding = 2 * p + "px " + 5 * p + "px"; el.style.gap = 10 * p + "px";
+    el.querySelectorAll("svg").forEach(function (g) { g.style.width = g.getAttribute("width") * p + "px"; g.style.height = 9 * p + "px"; });
+  }, 150);
+})();
+</script>
 </body>
 </html>
